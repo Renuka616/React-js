@@ -1,0 +1,55 @@
+A Promise in JavaScript is an object that represents the eventual
+completion or failure of an asynchronous operation.
+
+Before Promises, we commonly used callbacks to handle asynchronous
+ operations. When callbacks were nested inside other callbacks,
+  it could lead to callback hell, making the code difficult to read, 
+  maintain and debug.
+
+To overcome this problem, Promises were introduced.
+
+Promises are commonly used for API calls,
+ fetching data from servers and other asynchronous operations.
+
+A Promise has three states:
+1. Pending – The operation is still in progress.
+2. Fulfilled – The operation completed successfully.
+3. Rejected – The operation failed.
+We use .then() to handle successful results and
+ .catch() to handle errors
+
+
+Promise syntax:
+const mypromise = new Promise((resolve,reject){
+    // Asynchronous operation
+
+    if (success) {
+        resolve("Data fetched successfully");
+    } else {
+        reject("Failed to fetch data");
+    }
+
+});
+Promise.then((result)=>{
+    console.log(result)
+})
+.catch((error) => {
+        console.log(error);
+});
+
+new Promise() creates a Promise object.
+resolve and reject are functions provided by JavaScript.
+.then() handles fulfillment.
+.catch() handles rejection.
+
+Interview question	What to explain
+What is a Promise?	Object representing asynchronous completion or failure
+Why do we use Promises?	Avoid deeply nested callbacks and improve readability
+What are Promise states?	Pending, fulfilled, rejected
+What is resolve?	Fulfills a Promise
+What is reject?	Rejects a Promise
+What is .then()?	Handles fulfillment
+What is .catch()?	Handles rejection
+What is .finally()?	Executes after settlement, regardless of outcome
+What is Promise chaining?	Connecting multiple .then() handlers
+What is async/await?	Cleaner syntax for working with Promises

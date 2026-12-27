@@ -1,0 +1,182 @@
+Api is a mechanism that allows two different applications
+ communicate each other
+
+ Real-time example from your VMS project
+Suppose you have a Vendor Management System (VMS).
+
+Your application has two parts:
+- Frontend: React – displays vendor information to the user.
+- Backend: Python Django REST Framework – handles business logic and database operations. 
+
+how does api work?
+The user clicks the View Vendors button in React.
+React sends an API request to Django.
+Django receives the request.
+Django processes the request and fetches vendor information from MySQL.
+Django sends the response, usually in JSON format.
+React receives the response and displays the vendor information.
+
+what is HTTP?
+HTTP stands for Hypertext Transfer Protocol.
+
+It is a communication protocol used by clients (browsers/React) and servers (Django/Node.js) to exchange data.
+
+What is Fetch API?
+Fetch api is a buit-in javascript feature used to send http request and receive the response
+fetch return a promises
+
+We use it to:
+- Fetch data from backend APIs.
+- Send user registration details.
+- Update existing records.
+- Delete records
+
+fetch(url, options)
+    .then(response => {
+        // Handle response
+    })
+    .catch(error => {
+        // Handle errors
+    });
+
+GET request – Fetch data from the server
+Suppose you want to display all registered vendors from your Django backend.
+
+async getvendors{
+    try{
+    const response = await fetch("https://localhost:9000/api/vendors)
+    const data = await response.data();
+    console.log(data);
+    
+    }
+    catch (error){
+      console.log(error)
+    }
+}
+
+getvendors();
+
+fetch() sends a GET request by default.
+await fetch() waits for the server response.
+
+response.json() converts the response body into a JavaScript object or array.
+await response.json() waits for that conversion.
+console.log(data) displays the received data.
+
+
+POST request – Send data to the server
+Now imagine a user registers a new vendor in your VMs
+
+The user enters:
+- Company name
+- Email
+- Phone number
+- Address
+
+fetch(url, {
+    method: "POST",
+    headers: {
+        "Content-Type": "application/json"
+    },
+    body: JSON.stringify(data)
+});
+
+method	Specifies HTTP method
+headers	Specifies the type of data being sent
+body	Contains the actual data
+JSON.stringify()	Converts JavaScript data into a JSON string
+
+async function registerVendor() {
+
+    const vendorData = {
+        company_name: "ABC Technologies",
+        email: "abc@gmail.com",
+        phone_number: "9876543210",
+        address: "Hyderabad"
+    };
+
+    try {
+
+        const response = await fetch(
+            "http://localhost:9000/api/vendors/register/",
+            {
+                method: "POST",
+
+                headers: {
+                    "Content-Type": "application/json"
+                },
+
+                body: JSON.stringify(vendorData)
+            }
+        );
+
+        const data = await response.json();
+
+        console.log(data);
+
+    } catch (error) {
+
+        console.log("Registration failed:", error);
+
+    }
+}
+
+registerVendor();
+
+We create a JavaScript object called vendorData.
+
+
+
+We specify the HTTP method as POST.
+We specify Content-Type: application/json.
+JSON.stringify() converts the JavaScript object into a JSON string.
+The request is sent to Django.
+Django processes the data and saves it in MySQL.
+Django sends a response back to React.
+
+JSON.parse() does the opposite of JSON.stringify().
+
+It converts a valid JSON string into a JavaScript object.
+
+How to handle API responses and errors?
+When we call an API, different things can happen:
+- 200 → Request successful.
+- 201 → Resource created successfully.
+- 400 → Bad request.
+- 401 → Unauthorized.
+- 403 → Forbidden.
+- 404 → Resource not found.
+- 500 → Internal server error.
+In Fetch API, there is one important thing to remember:
+
+Fetch does not automatically throw an error for HTTP errors like 404 or 500.
+
+We need to check response.ok.
+async function getVendors() {
+
+    try {
+
+        const response = await fetch(
+            "http://localhost:9000/api/vendors/"
+        );
+
+        if (!response.ok) {
+            throw new Error("Something went wrong");
+        }
+
+        const data = await response.json();
+
+        console.log(data);
+
+    } catch (error) {
+
+        console.log(error.message);
+
+    }
+}
+
+getVendors();
+
+response.ok → Returns true for HTTP status codes 200–299.
+throw new Error() → Creates an error when the response is unsuccessful.
+catch() → Handles the error.

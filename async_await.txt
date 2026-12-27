@@ -1,0 +1,104 @@
+Promise is an object that represents the eventual success or failure
+ of an asynchronous operation.
+
+async/await is a cleaner way of working with Promises.
+We already have Promises, but when we have multiple 
+asynchronous operations, writing .then() 
+and .catch() repeatedly can become difficult to read.
+
+Without async/await (using Promises)
+Imagine you are fetching vendor details from a server.
+
+fetch("https://api.example.com/vendors")
+    .then((response) => {
+        return response.json();
+    })
+    .then((data) => {
+        console.log(data);
+    })
+    .catch((error) => {
+        console.log(error);
+    });
+
+Here:
+1. fetch() sends an API request.
+2. .then() waits for the response.
+3. response.json() converts the response into JSON.
+4. The next .then() receives the vendor data.
+5. .catch() handles errors
+
+But imagine we have 3 API calls that depend on each other. 
+The code can become harder to understand.
+
+That's why we use async/await.
+
+async:
+async is a keyword used before a function.
+It makes the function return a Promise
+async function functionName() {
+    // asynchronous operations
+}
+
+What is await?
+await is a keyword that waits for a Promise to settle.
+
+It waits for the Promise to fulfill and then gives us the resolved value.
+
+async function functionName() {
+    const result = await promise;
+}
+
+function getdata(){
+  return new Promise((resolve)=>{
+    setTimeout(()=>{
+      resolve("vendor data fetch sucessfully")
+    },2000);
+  })
+}
+async function displayData(){
+  console.log("before");
+  result = await getdata();
+  console.log(result);
+};
+displayData();
+
+import React, { useEffect, useState } from "react";
+import axios from "axios";
+
+function Dashboard() {
+
+    const [vendors, setVendors] = useState([]);
+
+    async function getVendors() {
+
+        try {
+
+            const response = await axios.get(
+                "http://localhost:9000/api/vendors/"
+            );
+
+            setVendors(response.data);
+
+        } catch (error) {
+
+            console.log("Error fetching vendors:", error);
+
+        }
+    }
+
+    useEffect(() => {
+        getVendors();
+    }, []);
+
+    return (
+        <div>
+            <h2>Vendor Dashboard</h2>
+
+            {vendors.map((vendor) => (
+                <p key={vendor.id}>{vendor.company_name}</p>
+            ))}
+        </div>
+    );
+}
+
+export default Dashboard;
