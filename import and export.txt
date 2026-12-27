@@ -1,0 +1,36 @@
+Import and export are ES6 module features.
+ Export is used to share functions, variables, or components 
+ from one file, and import is used to access them in another file. 
+ In React, we use imports for hooks like useState and useEffect,
+  external libraries like Axios, CSS files, and reusable components.
+There are two types of exports: named export and default export.
+
+Interview tip
+ Remember these three things:
+1. export → Share code from a file.
+2. import → Access code from another file.
+3. export default → One default export per module
+
+function Vendor() {
+    return <h2>Vendor Registration</h2>;
+}
+
+export default Vendor;
+
+import Vendor from "./components/Vendor";
+import "./App.css";
+
+function App() {
+    return (
+        <div>
+            <Vendor />
+        </div>
+    );
+}
+
+export default App;
+
+
+Vendor.jsx exports the Vendor component.
+App.jsx imports and uses that component.
+App.css provides styling.

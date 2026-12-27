@@ -1,0 +1,88 @@
+Scope means the area or region of a program where a variable
+ or function can be accessed.
+
+Global scope
+Function scope
+Block scope
+
+Global scope: 
+A variable is declared ouside all function and block is called Global
+It can be access anywhere in the same module context.
+
+let company = "Anc Tech";
+function display(){
+  console.log(company);
+};
+display();
+console.log(company);
+
+function scoped:
+A variable declared inside a function is called a function-scoped
+ variable when declared using var, let, or const
+the scope of the variable is only inside the function
+
+function displayname(){
+  let company = "ccc Tech";
+  console.log(company)
+}
+displayname();
+console.log(company) => here we are calling outside function
+                        ReferenceError: company is not defined
+
+block scoped :
+A block is a section of code enclosed within curly braces { }.
+
+For example:
+- if block
+- for loop
+- while loop
+- A standalone { } block
+Variables declared using let and const inside a block are accessible
+ only within that block.            
+ if (true) {
+
+    let name = "Renuka";
+
+    const age = 25;
+
+    console.log(name);
+    console.log(age);
+}
+
+console.log(name);
+
+Lexical scope: 
+Lexical scope means an inner function access the variables declare
+in its outerfunction based.
+
+function outer(){
+  let company = "Abcc";
+  function inner(){
+    console.log(company);
+  }
+  inner();
+}
+outer();
+
+
+closures:
+closures happens when an inner function remember and access the variable 
+even the outer function execution finished.
+
+function outer(){
+  let company = "Anc";
+  function inner(){
+    console.log(company);
+  }
+  return inner;
+}
+const obj = outer();
+
+obj();
+obj();
+obj();
+
+
+
+
+

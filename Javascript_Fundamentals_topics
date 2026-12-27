@@ -75,6 +75,7 @@ Learn:
 - JSON.stringify()
 - JSON.parse()
 - Handling API responses and errors
+
 10. Scope and closures
 
 Learn:

@@ -1,0 +1,32 @@
+local storage and session storage are both web storage solutions
+ that allow you to store data in a user's browser.
+
+local storage: local storage remains even after refreshing the page,
+              closing the tab and restart the browser
+session storage : session storage remain after refreshing the page,
+                  but is cleared when particular browser tab and 
+                  window session ends.
+                  
+Feature	        localStorage	sessionStorage
+Data storage	Persistent	     Temporary
+Page refresh	Data remains	   Data remains
+Close tab	   Data remains	       Data is cleared
+Browser     restart	Data remains	Data is cleared
+Scope	      Same origin	       Same origin and tab
+Storage methods	setItem, getItem, removeItem	Same methods  
+
+localStorage:
+// store user Information
+localStorage.setItem("userId","101")
+// Retrieve user information
+const userId = localStorage.getItem("101")
+// Remove user information
+localStorage.removeItem("101")
+
+sessionStorage:
+// store user Information
+sessionStorage.setItem("userId","101")
+// Retrieve user information
+const userId = sessionStorage.getItem("101")
+// Remove user information
+sessionStorage.removeItem("101")
