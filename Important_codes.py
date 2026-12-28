@@ -252,4 +252,106 @@ for i in l:
         largest = i
     elif i > second and i != largest:
         second = i  
-print(second)          
+print(second)     
+
+# check if a list sorted in ascendending order 
+
+l = [20,30,40,50]
+for i in range(1,len(l)-1):
+    if l[i] == l[i+1]:
+        print("bot sorted")
+        break
+    else:
+        print("sorted") 
+
+# two sum problem
+l = [1,2,3,4,5]
+target = 5
+for i in range(1,len(l)):
+    for j in range(i,len(l)-1):
+        if l[i]+l[j] == target:
+            print(i,j)
+
+
+
+# two sum problem
+l = [1,2,3,4,5]
+target = 6
+seen = {}
+for i, num in enumerate(l):
+    complement = target - num
+
+    if complement in seen:
+        print(seen[complement], i)
+
+    seen[num] = i
+
+
+
+l = [10, 20, 30, 40, 50, 60, 70]
+target = 50
+low = 0
+high = len(l)-1
+while low <= high:
+    mid = (low+high) // 2
+    if l[mid] == target:
+        print(f"element is found : {mid}")
+        break
+    if target < l[mid]:
+       high = mid - 1
+    elif target > l[mid]:
+       low = mid + 1
+else:
+    print("Element not found")         
+
+s = "{[()]}"
+stack = []
+pairs = {
+    ')':'(',
+    ']':'[',
+    '}':'{'
+}
+for i in s:
+    if i in '([{':
+        stack.append(i)
+    elif i in ')]}':
+        if not stack or stack[-1] != pairs[i]:
+            print(False)
+            break
+        stack.pop() 
+else:
+    print(len(stack)==0)       
+
+# find the duplicate number
+l = [1,2,3,4,5,2,3]
+for i in l:
+    if l.count(i) > 1:
+        print(i)
+        break
+
+
+# Longest Substring Without Repeating Characters 
+# s = "abcabcbb"
+# length = 0 
+# for i in range(len(s)):
+#     seen = set()
+#     for j in range(i,len(s)):
+#         if s[j] in seen:
+#             break
+#         seen.add(s[j])
+#         length = max(length, j - i + 1)
+# print(length)                   
+
+# kadanes algo
+# find the longest continuous sub string 
+arr = [-2, 1, -3, 4, -1, 2, 1, -5, 4]
+current = 0
+maximum_arr = arr[0]
+for num in arr:
+    current += num
+    maximum_arr = max(maximum_arr,current)
+    if current < 0:
+        current = 0
+print(maximum_arr)            
+
+    
